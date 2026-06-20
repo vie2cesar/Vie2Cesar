@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: auto;
+    /* Aucun débordement horizontal possible. */
+    overflow-x: hidden;
+  }
+
+  body {
+    /* Texte courant en serif de labeur (EB Garamond) — lecture « intérieur de livre ». */
+    @apply bg-ink text-bone font-body antialiased;
+    background-color: #000000;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
+  /* Focus clavier visible — accessibilité. */
+  :focus-visible {
+    outline: 1px solid #ffffff;
+    outline-offset: 4px;
+    border-radius: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1c1c1c;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a38;
+  }
+}
+
+@layer components {
+  /* Lien à soulignement fin animé. */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 bg-bone/70 transition-transform duration-500 ease-cinematic;
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    @apply scale-x-100;
+  }
+
+  /* Verre très sobre pour la nav au scroll. */
+  .glass {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px) saturate(110%);
+    -webkit-backdrop-filter: blur(12px) saturate(110%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+}
+
+@layer utilities {
+  /* Sur-titre : petit libellé fonctionnel, lisible (Inter), espacé. */
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-medium uppercase tracking-widest2 text-bone-muted;
+  }
+
+  /* Petites capitales fonctionnelles (libellés, boutons) — lisibles. */
+  .caps {
+    @apply font-sans font-medium uppercase tracking-widest2;
+  }
+
+  /* Capitales romaines de marque — réservé au branding (hero, logo). */
+  .caps-brand {
+    @apply font-display uppercase tracking-widest2;
+  }
+
+  .container-px {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+}
+
+/* prefers-reduced-motion : on coupe transitions et animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Évite le flash : éléments révélés au scroll invisibles seulement si JS actif. */
+.reveal-init {
+  opacity: 0;
+}
