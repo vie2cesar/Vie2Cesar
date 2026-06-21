@@ -15,5 +15,7 @@ if (!secretKey) {
 
 export const stripe = new Stripe(secretKey ?? "sk_test_placeholder", {
   apiVersion: "2025-02-24.acacia",
-  appInfo: { name: "La Vie de César — site officiel" },
+  // ASCII uniquement : Stripe place ce nom dans un en-tête HTTP, et Node
+  // rejette les caractères non-ASCII (accents, tiret long) → ERR_INVALID_CHAR.
+  appInfo: { name: "La Vie de Cesar - site officiel" },
 });
