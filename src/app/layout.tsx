@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, EB_Garamond, Inter } from "next/font/google";
+import { Cinzel, EB_Garamond, Inter } from "next/font/google";
 import { book } from "@/lib/content";
 import SmoothScroll from "@/components/SmoothScroll";
+import TikTokPixel from "@/components/TikTokPixel";
 import "./globals.css";
 
 // Capitales romaines classiques — identité de la couverture (vibe stoïcienne).
@@ -12,16 +13,7 @@ const cinzel = Cinzel({
   display: "swap",
 });
 
-// Serif littéraire à fort contraste — grands titres et citations.
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-// Serif de labeur — texte courant, pensé pour la lecture (« intérieur de livre »).
+// Serif de labeur — texte courant ET titres (lecture facile, « intérieur de livre »).
 const ebGaramond = EB_Garamond({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -92,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="fr"
-      className={`${cinzel.variable} ${cormorant.variable} ${ebGaramond.variable} ${inter.variable}`}
+      className={`${cinzel.variable} ${ebGaramond.variable} ${inter.variable}`}
     >
       <body>
         {/* Lien d'évitement — accessibilité clavier. */}
@@ -103,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Aller au contenu
         </a>
         <SmoothScroll>{children}</SmoothScroll>
+        <TikTokPixel />
       </body>
     </html>
   );

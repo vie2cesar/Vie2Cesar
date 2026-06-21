@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { stripe } from "@/lib/stripe";
 import { book } from "@/lib/content";
+import TikTokPurchase from "@/components/TikTokPurchase";
 
 export const metadata: Metadata = {
   title: "Merci",
@@ -21,12 +22,16 @@ export default async function MerciPage({
   const sessionId = searchParams.session_id;
   let paid = false;
   let email: string | null = null;
+  let amount = 0; // en euros, pour l'événement de conversion TikTok
+  let currency = "EUR";
 
   if (sessionId) {
     try {
       const session = await stripe.checkout.sessions.retrieve(sessionId);
       paid = session.payment_status === "paid";
       email = session.customer_details?.email ?? null;
+      amount = (session.amount_total ?? 0) / 100;
+      currency = (session.currency ?? "eur").toUpperCase();
     } catch {
       paid = false;
     }
@@ -39,6 +44,11 @@ export default async function MerciPage({
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-bone/5 blur-[120px]"
         />
+
+        {/* Conversion TikTok : déclenchée uniquement si le paiement est confirmé. */}
+        {paid && (
+          <TikTokPurchase value={amount} currency={currency} contentId="la-vie-de-cesar-ebook" />
+        )}
 
         {paid ? (
           <>

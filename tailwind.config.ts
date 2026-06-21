@@ -23,11 +23,11 @@ const config: Config = {
         },
       },
       fontFamily: {
-        // Capitales romaines classiques — RÉSERVÉ au branding (hero, logo, laurier).
+        // Capitales romaines classiques — RÉSERVÉ au branding du livre (hero, logo, laurier).
         display: ["var(--font-cinzel)", "Times New Roman", "serif"],
-        // Serif littéraire — grands titres de section et citations.
-        serif: ["var(--font-cormorant)", "Georgia", "serif"],
-        // Serif de labeur — texte courant lisible (« intérieur de livre »). Défaut du body.
+        // Tout le reste du site (titres + citations + texte) = une seule police de
+        // livre, lisible : EB Garamond. `serif` et `body` pointent dessus.
+        serif: ["var(--font-eb)", "Georgia", "serif"],
         body: ["var(--font-eb)", "Georgia", "serif"],
         // Petits libellés fonctionnels / UI / nav.
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
