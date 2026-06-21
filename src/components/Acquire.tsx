@@ -45,7 +45,23 @@ export default function Acquire() {
               <p className="mt-8 font-serif text-5xl text-bone-pure">{book.ebookPrice}</p>
               <button
                 type="button"
-                onClick={() => setCheckoutOpen(true)}
+                onClick={() => {
+                  // Événement TikTok : entrée dans le tunnel de paiement.
+                  (window as any).ttq?.track?.("InitiateCheckout", {
+                    value: 9.99,
+                    currency: "EUR",
+                    content_type: "product",
+                    contents: [
+                      {
+                        content_id: "la-vie-de-cesar-ebook",
+                        content_name: "La Vie de Cesar - eBook",
+                        quantity: 1,
+                        price: 9.99,
+                      },
+                    ],
+                  });
+                  setCheckoutOpen(true);
+                }}
                 className="mt-6 w-full rounded-none bg-bone-pure px-6 py-4 caps text-xs text-ink transition-colors duration-300 hover:bg-bone focus-visible:outline-none"
               >
                 Acheter l'eBook
